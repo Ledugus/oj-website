@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={site.tagline} />
+    <title>{site.name}</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#info">Info</a>
+        <a href="#program">Program</a>
+        <a href="#contact">Contact</a>
+        {site.ticketUrl && <a href={site.ticketUrl}>Tickets</a>}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer><p>© {site.name}</p></footer>
+  </body>
+</html>

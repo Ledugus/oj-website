@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout>
+  <h1>{site.name}</h1>
+  <p>{site.tagline}</p>
+  <p>{site.dates} · {site.location}</p>
+  <p>
+    {site.ticketUrl ? <a href={site.ticketUrl}>Buy tickets</a> : 'Tickets coming soon'}
+  </p>
+
+  <section id="info">
+    <h2>Info</h2>
+    <p>{site.about}</p>
+  </section>
+
+  <section id="program">
+    <h2>Program</h2>
+    {site.program.map(({ day, shows }) => (
+      <h3>{day}</h3>
+      <ul>
+        {shows.map((s) => <li>{s.time} · {s.artist} ({s.stage})</li>)}
+      </ul>
+    ))}
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : 'Contact details coming soon'}
+    </p>
+  </section>
+</BaseLayout>
