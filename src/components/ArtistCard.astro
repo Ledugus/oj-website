@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { Artist } from '../lib/data';
+import { link, type Lang } from '../i18n/utils';
+
+interface Props { artist: Artist; lang: Lang; detail?: string }
+const { artist, lang, detail } = Astro.props;
+---
+<a href={link(lang, `program/${artist.id}/`)}>
+  <Image src={artist.data.photo} alt="" width={600} height={600} />
+  <span class="name">{artist.data.name}</span>
+  {detail && <span class="detail">{detail}</span>}
+</a>
+
+<style>
+  a { display: block; background: var(--color-box-background); text-decoration: none; }
+  a:hover { outline: var(--border-width) solid var(--color-text); }
+  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  span { display: block; padding: var(--space-small) var(--space-medium); }
+  .name { font-weight: bold; }
+  .detail { color: var(--color-text-muted); padding-top: 0; }
+</style>

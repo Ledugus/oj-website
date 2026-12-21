@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+import type { Lang } from '../i18n/utils';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props { lang: Lang }
+---
+<footer>
+  <div class="container content">
+    <span>© {site.name}</span>
+    <SocialLinks links={site.socials} />
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--color-box-strong-background); color: var(--color-text-on-strong); margin-top: var(--space-section); }
+  .content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-medium); padding-block: var(--space-large); }
+</style>

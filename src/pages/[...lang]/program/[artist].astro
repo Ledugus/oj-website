@@ -1,0 +1,57 @@
+---
+// One template, one page per folder in src/content/artists/.
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SocialLinks from '../../../components/SocialLinks.astro';
+import VideoBox from '../../../components/VideoBox.astro';
+import { getArtists, getBio, type Artist } from '../../../lib/data';
+import { formatDate, languagePaths, link, useTranslations, type Lang } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const artists = await getArtists();
+  return languagePaths().flatMap(({ params, props }) =>
+    artists.map((artist) => ({
+      params: { ...params, artist: artist.id },
+      props: { ...props, artist },
+    })),
+  );
+}
+
+const { lang, artist } = Astro.props as { lang: Lang; artist: Artist };
+const t = useTranslations(lang);
+const { name, photo, shows, youtube, links } = artist.data;
+const bio = await getBio(artist.id, lang);
+const Bio = bio ? (await render(bio)).Content : null;
+---
+<BaseLayout lang={lang} title={name} path={`program/${artist.id}/`}>
+  <p class="section"><a href={link(lang, 'program/')}>← {t('artist.back')}</a></p>
+  <h1>{name}</h1>
+
+  <div class="columns">
+    <aside>
+      <Image src={photo} alt={name} width={800} height={800} />
+      <div class="box">
+        <h2>{t('artist.shows')}</h2>
+        {shows.map((s) => <p><strong>{formatDate(s.date, lang)}</strong><br />{s.time} · {s.stage}</p>)}
+      </div>
+    </aside>
+
+    <article>
+      {Bio ? <Bio /> : <p>{t('soon')}</p>}
+      <VideoBox id={youtube} title={name} placeholder={t('video.placeholder')} />
+      {links.length > 0 && (
+        <>
+          <h2 class="section">{t('artist.links')}</h2>
+          <SocialLinks links={links} />
+        </>
+      )}
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .columns { display: grid; gap: var(--space-large); grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; }
+  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  @media (max-width: 45rem) { .columns { grid-template-columns: minmax(0, 1fr); } }
+</style>

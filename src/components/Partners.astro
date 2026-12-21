@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="section">
+  <h2>{t('home.partners')}</h2>
+  <div class="grid">
+    {site.partners.map((p) => <a class="box" href={p.url}>{p.name}</a>)}
+  </div>
+</section>
+
+<style>
+  a { text-align: center; text-decoration: none; }
+</style>

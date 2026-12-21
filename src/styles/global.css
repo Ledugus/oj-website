@@ -1,0 +1,30 @@
+/* Basic rules and the few classes shared by several components. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-page-background);
+  color: var(--color-text);
+  font: var(--font-size-body) / 1.5 var(--font-body);
+}
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.1; margin: 0 0 var(--space-medium); }
+h2 { font-size: var(--font-size-section-title); }
+a { color: inherit; }
+img, iframe { display: block; max-width: 100%; }
+
+.container { width: min(100% - 2 * var(--space-medium), var(--page-max-width)); margin-inline: auto; }
+.section { margin-block: var(--space-section); }
+.box { background: var(--color-box-background); padding: var(--space-large); }
+.grid {
+  display: grid;
+  gap: var(--space-medium);
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
+}
+.button {
+  display: inline-block;
+  padding: var(--space-small) var(--space-medium);
+  border: var(--border-width) solid currentColor;
+  text-decoration: none;
+  font-weight: bold;
+}
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.placeholder { display: grid; place-items: center; background: var(--color-border); }

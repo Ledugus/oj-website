@@ -1,0 +1,16 @@
+---
+import ArtistCard from './ArtistCard.astro';
+import type { Artist } from '../lib/data';
+import { link, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { artists: Artist[]; lang: Lang }
+const { artists, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="section">
+  <h2>{t('home.names')}</h2>
+  <div class="grid">
+    {artists.map((artist) => <ArtistCard artist={artist} lang={lang} />)}
+  </div>
+  <p><a class="button" href={link(lang, 'program/')}>{t('home.allNames')}</a></p>
+</section>

@@ -1,0 +1,45 @@
+---
+// Home page: fetches the data, then stacks the components. Reorder them freely.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import FeaturedNames from '../../components/FeaturedNames.astro';
+import NewsTeaser from '../../components/NewsTeaser.astro';
+import VideoBox from '../../components/VideoBox.astro';
+import Partners from '../../components/Partners.astro';
+import { site } from '../../data/site';
+import { getArtists, getNews } from '../../lib/data';
+import { languagePaths, useTranslations, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const featured = (await getArtists()).filter((a) => a.data.featured);
+const news = await getNews(lang);
+---
+<BaseLayout lang={lang}>
+  <Hero lang={lang} />
+  <FeaturedNames artists={featured} lang={lang} />
+  <NewsTeaser items={news} lang={lang} />
+
+  <section class="section grid" id="info">
+    <div class="box">
+      <h2>{t('home.about')}</h2>
+      <p>{t('about')}</p>
+    </div>
+    <div class="box">
+      <h2>{t('nav.info')}</h2>
+      <p>{t('practical')}</p>
+      <iframe width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=4.615698158740998%2C50.665048122328805%2C4.619099199771882%2C50.66659011105434&amp;layer=mapnik&amp;marker=50.66581912302163%2C4.617398679256439" style="border: 1px solid black"></iframe>
+      <br/><small><a href={site.mapUrl.festOpenSM}>{t('map.open')}</a></small>
+      <br/><small><a href={site.mapUrl.festGoogle}>{t('map.google')}</a></small>
+      
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{t('home.video')}</h2>
+    <VideoBox id={site.aftermovieId} title={t('home.video')} placeholder={t('video.placeholder')} />
+  </section>
+
+  <Partners lang={lang} />
+</BaseLayout>

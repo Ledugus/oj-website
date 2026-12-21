@@ -1,0 +1,23 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { formatDate, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { items: CollectionEntry<'news'>[]; lang: Lang }
+const { items, lang } = Astro.props;
+const t = useTranslations(lang);
+const news = await Promise.all(items.map(async (item) => ({ ...item.data, Content: (await render(item)).Content })));
+---
+{news.length > 0 && (
+  <section class="section">
+    <h2>{t('home.news')}</h2>
+    <div class="grid">
+      {news.map(({ title, date, Content }) => (
+        <article class="box">
+          <small>{formatDate(date, lang)}</small>
+          <h3>{title}</h3>
+          <Content />
+        </article>
+      ))}
+    </div>
+  </section>
+)}

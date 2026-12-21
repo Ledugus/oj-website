@@ -1,0 +1,11 @@
+name: Third Trio
+photo: ./photo.svg
+featured: true
+shows:
+  - date: 2027-07-14
+    time: "20:00"
+    stage: Main Stage
+# youtube: VIDEO_ID
+links:
+  - label: Website
+    url: https://example.com

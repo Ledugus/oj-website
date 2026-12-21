@@ -1,0 +1,40 @@
+---
+import { site } from '../data/site';
+import { languages, link, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+
+const menu = [
+  { label: t('nav.home'), href: link(lang), current: path === '' },
+  { label: t('nav.program'), href: link(lang, 'program/'), current: path.startsWith('program/') },
+  { label: t('nav.info'), href: `${link(lang)}#info`, current: false },
+  { label: t('nav.contact'), href: link(lang, 'contact/'), current: path === 'contact/' },
+];
+---
+<header>
+  <div class="container bar">
+    <a class="brand" href={link(lang)}>{site.name}</a>
+    <nav>
+      {menu.map((item) => (
+        <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+      ))}
+      {site.ticketUrl && <a class="button" href={site.ticketUrl}>{t('nav.tickets')}</a>}
+    </nav>
+    {languages.length > 1 && (
+      <nav>
+        {languages.map((code) => <a href={link(code, path)}>{code.toUpperCase()}</a>)}
+      </nav>
+    )}
+  </div>
+</header>
+
+<style>
+  header { background: var(--color-box-strong-background); color: var(--color-text-on-strong); }
+  .bar, nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-medium); }
+  .bar { justify-content: space-between; padding-block: var(--space-medium); }
+  .brand { font-weight: bold; text-decoration: none; }
+  nav a:not(.button) { text-decoration: none; }
+  nav a[aria-current] { text-decoration: underline; }
+</style>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArtistCard from '../../../components/ArtistCard.astro';
+import { getProgram } from '../../../lib/data';
+import { formatDate, languagePaths, useTranslations, type Lang } from '../../../i18n/utils';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const days = await getProgram();
+---
+<BaseLayout lang={lang} title={t('nav.program')} path="program/">
+  <section class="section">
+    <h1>{t('nav.program')}</h1>
+    <nav>
+      {days.map((day) => <a class="button" href={`#${day.id}`}>{formatDate(day.date, lang)}</a>)}
+    </nav>
+  </section>
+
+  {days.map((day) => (
+    <section class="section" id={day.id}>
+      <h2>{formatDate(day.date, lang)}</h2>
+      <div class="grid">
+        {day.shows.map((show) => (
+          <ArtistCard artist={show.artist} lang={lang} detail={`${show.time} · ${show.stage}`} />
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: var(--space-small); }
+</style>

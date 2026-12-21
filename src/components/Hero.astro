@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="section hero">
+  <h1>{site.name}</h1>
+  <p class="dates">{t('dates')} · {t('location')}</p>
+  <p>{t('tagline')}</p>
+  {site.ticketUrl
+    ? <a class="button" href={site.ticketUrl}>{t('tickets.buy')}</a>
+    : <p><strong>{t('tickets.soon')}</strong></p>}
+</section>
+
+<style>
+  .hero { background: var(--color-box-background); padding: var(--space-section) var(--space-large); text-align: center; }
+  h1 { font-size: var(--font-size-hero-title); text-transform: uppercase; }
+  .dates { font-size: var(--font-size-section-title); margin: 0; }
+</style>
