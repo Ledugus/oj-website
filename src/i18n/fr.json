@@ -1,9 +1,9 @@
 {
-  "tagline": "Bienvenue à l'Open Jazz Festival",
-  "dates": "22 au 26 Février 2027",
+  "tagline": "Bienvenue à l'Open Jazz Festival, 27e édition",
+  "dates": "du 22 au 26 Février 2027",
   "location": "Ferme du Biéreau, LLN",
-  "about": "A week of Jazz Concerts for all styles, followed by the After-Jams every night !",
-  "practical": "Opening hours, how to get there, food and drinks, accessibility.",
+  "about": "Une semaine de concerts de Jazz à la Ferme du Biéreau !",
+  "practical": "Horaire d'ouverture, tarifs, accès, tout ce qu'il faut savoir pour venir à l'Open Jazz !",
   "nav.home": "Accueil",
   "nav.program": "Programmation",
   "nav.info": "Infos",
@@ -27,6 +27,6 @@
   "contact.follow": "Suivez nos réseaux",
   "map.open": "Ouvrir dans OpenStreetMaps",
   "map.google": "Ouvrir dans Google Maps",
-  "soon": "Coming soon",
+  "soon": "Restez connectés, ça arrive bientôt !",
   "video.placeholder": "Video goes here"
 }

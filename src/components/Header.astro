@@ -1,7 +1,8 @@
 ---
 import { site } from '../data/site';
 import { languages, link, useTranslations, type Lang } from '../i18n/utils';
-
+import { Image } from 'astro:assets';
+import logo from '../assets/logo_oj.svg';
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const t = useTranslations(lang);
@@ -15,7 +16,9 @@ const menu = [
 ---
 <header>
   <div class="container bar">
-    <a class="brand" href={link(lang)}>{site.name}</a>
+    <a class="brand" href={link(lang)}>
+      <Image src={logo} alt={site.name} class="logo" />
+    </a>
     <nav>
       {menu.map((item) => (
         <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
@@ -34,7 +37,8 @@ const menu = [
   header { background: var(--color-box-strong-background); color: var(--color-text-on-strong); }
   .bar, nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-medium); }
   .bar { justify-content: space-between; padding-block: var(--space-medium); }
-  .brand { font-weight: bold; text-decoration: none; }
+  .brand { display: flex; }
+  .logo { height: 3rem; width: auto; }
   nav a:not(.button) { text-decoration: none; }
   nav a[aria-current] { text-decoration: underline; }
 </style>

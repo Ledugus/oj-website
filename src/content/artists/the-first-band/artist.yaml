@@ -1,11 +1,10 @@
-name: The First Band
+name: Example Artist
 photo: ./photo.svg
 featured: true
 shows:
-  - date: 2027-07-13
-    time: "19:00"
-    stage: Main Stage
-# youtube: VIDEO_ID
+  - date: 2027-02-22
+    time: "20:30"
+    stage: La Grange
 links:
   - label: Website
     url: https://example.com

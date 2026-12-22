@@ -1,5 +1,6 @@
 // Facts that are the same in every language. Texts live in src/i18n/.
 export const site = {
+    release: false, // true = show the program
     name: 'Open Jazz Festival',
     ticketUrl: '', // full https:// address; empty = "Tickets coming soon"
     email_orga: 'kotcertino@gmail.com',

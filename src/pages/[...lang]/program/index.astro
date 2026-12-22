@@ -1,4 +1,6 @@
 ---
+import ComingSoon from '../../../components/ComingSoon.astro';
+import { site } from '../../../data/site';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ArtistCard from '../../../components/ArtistCard.astro';
 import { getProgram } from '../../../lib/data';
@@ -7,11 +9,12 @@ import { formatDate, languagePaths, useTranslations, type Lang } from '../../../
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
-const days = await getProgram();
+const days = site.release ? await getProgram() : [];
 ---
 <BaseLayout lang={lang} title={t('nav.program')} path="program/">
   <section class="section">
     <h1>{t('nav.program')}</h1>
+    {!site.release && <ComingSoon lang={lang} />}
     <nav>
       {days.map((day) => <a class="button" href={`#${day.id}`}>{formatDate(day.date, lang)}</a>)}
     </nav>

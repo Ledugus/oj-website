@@ -9,6 +9,7 @@ import { getArtists, getBio, type Artist } from '../../../lib/data';
 import { formatDate, languagePaths, link, useTranslations, type Lang } from '../../../i18n/utils';
 
 export async function getStaticPaths() {
+    if (!site.release) return [];
   const artists = await getArtists();
   return languagePaths().flatMap(({ params, props }) =>
     artists.map((artist) => ({

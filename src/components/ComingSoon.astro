@@ -1,0 +1,11 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<div class="box">{t('soon')}</div>
+
+<style>
+  div { text-align: center; font-size: var(--font-size-section-title); padding-block: var(--space-section); }
+</style>

@@ -1,4 +1,6 @@
 ---
+import ComingSoon from './ComingSoon.astro';
+import { site } from '../data/site';
 import ArtistCard from './ArtistCard.astro';
 import type { Artist } from '../lib/data';
 import { link, useTranslations, type Lang } from '../i18n/utils';
@@ -9,8 +11,14 @@ const t = useTranslations(lang);
 ---
 <section class="section">
   <h2>{t('home.names')}</h2>
-  <div class="grid">
-    {artists.map((artist) => <ArtistCard artist={artist} lang={lang} />)}
-  </div>
-  <p><a class="button" href={link(lang, 'program/')}>{t('home.allNames')}</a></p>
+  {site.release ? (
+    <>
+      <div class="grid">
+        {artists.map((artist) => <ArtistCard artist={artist} lang={lang} />)}
+      </div>
+      <p><a class="button" href={link(lang, 'program/')}>{t('home.allNames')}</a></p>
+    </>
+  ) : (
+    <ComingSoon lang={lang} />
+  )}
 </section>
