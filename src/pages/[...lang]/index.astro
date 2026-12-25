@@ -5,6 +5,7 @@ import Hero from '../../components/Hero.astro';
 import FeaturedNames from '../../components/FeaturedNames.astro';
 import NewsTeaser from '../../components/NewsTeaser.astro';
 import VideoBox from '../../components/VideoBox.astro';
+import Gallery from '../../components/Gallery.astro';
 import Partners from '../../components/Partners.astro';
 import { site } from '../../data/site';
 import { getArtists, getNews } from '../../lib/data';
@@ -37,10 +38,10 @@ const news = await getNews(lang);
     </div>
   </section>
 
-  <section class="section">
-    <h2>{t('home.video')}</h2>
-    <VideoBox id={site.aftermovieId} title={t('home.video')} placeholder={t('video.placeholder')} />
-  </section>
+<section class="section">
+  <h2>{t('home.previous_years')}</h2>
+  <Gallery lang={lang} />
+</section>
 
 <Partners partners={partners} lang={lang} />
 </BaseLayout>
