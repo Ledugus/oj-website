@@ -9,7 +9,8 @@ import Partners from '../../components/Partners.astro';
 import { site } from '../../data/site';
 import { getArtists, getNews } from '../../lib/data';
 import { languagePaths, useTranslations, type Lang } from '../../i18n/utils';
-
+import { getArtists, getNews, getPartners } from '../../lib/data';
+const partners = await getPartners();
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
@@ -41,5 +42,5 @@ const news = await getNews(lang);
     <VideoBox id={site.aftermovieId} title={t('home.video')} placeholder={t('video.placeholder')} />
   </section>
 
-  <Partners lang={lang} />
+<Partners partners={partners} lang={lang} />
 </BaseLayout>

@@ -1,17 +1,40 @@
 ---
 import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
 import { useTranslations, type Lang } from '../i18n/utils';
 
-interface Props { lang: Lang }
-const t = useTranslations(Astro.props.lang);
+interface Props { partners: CollectionEntry<'partners'>[]; lang: Lang }
+const { partners, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 <section class="section">
   <h2>{t('home.partners')}</h2>
-  <div class="grid">
-    {site.partners.map((p) => <a class="box" href={p.url}>{p.name}</a>)}
-  </div>
+  <ul>
+    {partners.map(({ data }) => (
+      <li>
+        <a href={data.url}>
+            <Image
+              src={(site.theme === 'dark' && data.logoDark) || data.logo}
+              alt={data.name}
+              height={160}
+            />
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <style>
-  a { text-align: center; text-decoration: none; }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    align-items: center;
+    gap: var(--space-large);
+    list-style: none;
+    padding: 0;
+  }
+  a { display: flex; justify-content: center; transition: transform 0.2s; }
+  a:hover, a:focus-visible { transform: translateY(-0.5rem); }
+  img { width: auto; height: auto; max-width: 100%; max-height: 5rem; }
 </style>

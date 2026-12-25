@@ -23,3 +23,10 @@
   --card-min-width: 15rem;
   --border-width: 2px;
 }
+:root[data-theme='dark'] {
+  --color-page-background: #121212;
+  --color-box-background: #1f1f1f;
+  --color-text: #f0f0f0;
+  --color-text-muted: #aaaaaa;
+  --color-border: #444444;
+}

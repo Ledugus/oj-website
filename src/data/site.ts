@@ -19,10 +19,5 @@ export const site = {
         { label: 'Instagram', url: 'https://www.instagram.com/openjazzfestival/' },
         { label: 'Facebook', url: 'https://www.facebook.com/openjazzfestival' },
     ],
-    partners: [
-        { name: 'Partner one', url: 'https://example.com' },
-        { name: 'Partner two', url: 'https://example.com' },
-        { name: 'Partner three', url: 'https://example.com' },
-    ],
-
+    theme: 'light' as 'light' | 'dark',
 };

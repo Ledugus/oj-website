@@ -1,0 +1,27 @@
+bertinchamps:
+  name: Brasserie Bertinchamps
+  logo: ../assets/partners/bertinchamps.png
+  logoDark: ../assets/partners/bertinchamps-dark.png
+  url: https://www.bertinchamps.be/bertinchamps
+  order: 1
+olln:
+  name: Commune d'Ottignies-Louvain-la-Neuve
+  logo: ../assets/partners/olln.png
+  url: https://www.olln.be/fr
+  order: 2
+organe:
+  name: Organe ASBL
+  logo: ../assets/partners/organe.webp
+  url: https://www.organe.be/
+  order: 3
+kap:
+  name: kap uclouvain
+  logo: ../assets/partners/kap.png
+  url: https://kapuclouvain.be/
+  order: 4
+
+uculture:
+  name: UCLouvain Culture
+  logo: ../assets/partners/uculture.png
+  url: https://uclouvain.be/fr/culture/uclouvain-culture
+  order: 5

@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+
+const files = import.meta.glob<ImageMetadata>(
+  '../assets/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG}',
+  { eager: true, import: 'default' },
+);
+const photos = Object.keys(files).sort().map((path) => files[path]);
+---
+{photos.length > 0 && (
+  <div class="gallery">
+    <ul class="track" tabindex="0">
+      {photos.map((photo, i) => (
+        <li>
+          <Image
+            src={photo}
+            alt={`${t('home.previous_years')} ${i + 1}`}
+            widths={[640, 1024, 1600]}
+            sizes="(max-width: 70rem) 100vw, 70rem"
+          />
+        </li>
+      ))}
+    </ul>
+    <div class="controls">
+      <button class="button" data-direction="-1" aria-label={t('gallery.previous')}>←</button>
+      <button class="button" data-direction="1" aria-label={t('gallery.next')}>→</button>
+    </div>
+  </div>
+)}
+
+<style>
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0; }
+  li { flex: 0 0 100%; scroll-snap-align: start; }
+  img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .controls { display: flex; justify-content: center; gap: var(--space-medium); margin-top: var(--space-medium); }
+  button { background: transparent; color: inherit; cursor: pointer; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.gallery').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.track')!;
+    gallery.querySelectorAll<HTMLButtonElement>('button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const step = Number(button.dataset.direction) * track.clientWidth;
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      });
+    });
+  });
+</script>
