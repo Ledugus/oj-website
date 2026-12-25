@@ -1,8 +1,8 @@
 // Facts that are the same in every language. Texts live in src/i18n/.
 export const site = {
-    release: false, // true = show the program
+    release: true, // true = show the program
     name: 'Open Jazz Festival',
-    ticketUrl: '', // full https:// address; empty = "Tickets coming soon"
+    ticketUrl: 'https://www.billetweb.fr/open-jazz-festival-2027',
     email_orga: 'kotcertino@gmail.com',
     email_progra: 'programmationoj@gmail.com',
     location: 'Ferme du Biéreau, LLN',

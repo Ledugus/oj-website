@@ -18,7 +18,7 @@ const photos = Object.keys(files).sort().map((path) => files[path]);
         <li>
           <Image
             src={photo}
-            alt={`${t('home.previous_years')} ${i + 1}`}
+            alt={`gallery_picture_${i + 1}`}
             widths={[640, 1024, 1600]}
             sizes="(max-width: 70rem) 100vw, 70rem"
           />

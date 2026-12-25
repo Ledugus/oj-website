@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, link, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { item: CollectionEntry<'news'>; lang: Lang }
+const { item, lang } = Astro.props;
+const { title, date, summary } = item.data;
+const slug = item.id.split('/')[1];
+const t = useTranslations(lang);
+---
+<article class="box">
+  <small>{formatDate(date, lang)}</small>
+  <h3>{title}</h3>
+  {summary && <p>{summary}</p>}
+  <a class="button" href={link(lang, `news/${slug}/`)}>{t('news.readMore')}</a>
+</article>

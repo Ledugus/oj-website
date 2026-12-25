@@ -11,11 +11,11 @@
   "nav.tickets": "Tickets",
   "tickets.buy": "Acheter mes tickets",
   "tickets.soon": "Billetterie bientôt disponible",
-  "home.names": "Artistes",
-  "home.allNames": "Programmation complète",
+  "home.featuredNames": "A l'affiche",
+  "home.allNames": "Voir la programmation complète",
   "home.news": "Actualités",
   "home.about": "A propos",
-  "home.previous_years": "Editions precedentes",
+  "home.previous_years": "Éditions précédentes",
   "gallery.previous": "Image précédente",
   "gallery.next": "Prochaine image",
   "home.partners": "Partenaires",
@@ -30,5 +30,8 @@
   "map.open": "Ouvrir dans OpenStreetMaps",
   "map.google": "Ouvrir dans Google Maps",
   "soon": "Restez connectés, ça arrive bientôt !",
-  "video.placeholder": "Video goes here"
+  "video.placeholder": "Video goes here",
+    "news.readMore": "En savoir plus",
+    "news.all": "Voir toutes les actus",
+    "news.back": "Retour aux Actus"
 }

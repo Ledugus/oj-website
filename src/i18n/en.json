@@ -11,8 +11,8 @@
   "nav.tickets": "Tickets",
   "tickets.buy": "Buy tickets",
   "tickets.soon": "Tickets coming soon",
-  "home.names": "On stage",
-  "home.allNames": "Full program",
+  "home.featuredNames": "Featured Artists",
+  "home.allNames": "See full program",
   "home.news": "News",
   "home.about": "About",
   "home.previous_years": "Previous years",
@@ -30,5 +30,8 @@
   "map.open": "Open in OpenStreetMaps",
   "map.google": "Open in Google Maps",
   "soon": "Coming soon",
-  "video.placeholder": "Video goes here"
+  "video.placeholder": "Video goes here",
+    "news.readMore": "Read more",
+    "news.all": "See all news",
+    "news.back": "Back to news"
 }

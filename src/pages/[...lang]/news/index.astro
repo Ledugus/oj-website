@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NewsCard from '../../../components/NewsCard.astro';
+import { getNews } from '../../../lib/data';
+import { languagePaths, useTranslations, type Lang } from '../../../i18n/utils';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const news = await getNews(lang, Infinity);
+---
+<BaseLayout lang={lang} title={t('home.news')} path="news/">
+  <section class="section">
+    <h1>{t('home.news')}</h1>
+    <div class="grid">
+      {news.map((item) => <NewsCard item={item} lang={lang} />)}
+    </div>
+  </section>
+</BaseLayout>

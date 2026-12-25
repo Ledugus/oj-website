@@ -42,7 +42,7 @@ const news = defineCollection({
         pattern: '*/*.md',
         generateId: ({ entry }) => entry.replace(/\.md$/, ''),
     }),
-    schema: z.object({ title: z.string(), date: z.coerce.date() }),
+    schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string().optional() }),
 });
 
 const partners = defineCollection({

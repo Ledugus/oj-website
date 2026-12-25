@@ -1,0 +1,30 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getNews } from '../../../lib/data';
+import { formatDate, languagePaths, link, useTranslations, type Lang } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    languagePaths().map(async ({ params, props }) =>
+      (await getNews(props.lang, Infinity)).map((item) => ({
+        params: { ...params, slug: item.id.split('/')[1] },
+        props: { ...props, item },
+      })),
+    ),
+  );
+  return paths.flat();
+}
+
+const { lang, item } = Astro.props as { lang: Lang; item: CollectionEntry<'news'> };
+const t = useTranslations(lang);
+const { Content } = await render(item);
+---
+<BaseLayout lang={lang} title={item.data.title} path={`news/${Astro.params.slug}/`}>
+  <article class="section">
+    <p><a href={link(lang, 'news/')}>← {t('news.back')}</a></p>
+    <small>{formatDate(item.data.date, lang)}</small>
+    <h1>{item.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>

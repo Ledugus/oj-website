@@ -13,6 +13,14 @@ img, iframe { display: block; max-width: 100%; }
 
 .container { width: min(100% - 2 * var(--space-medium), var(--page-max-width)); margin-inline: auto; }
 .section { margin-block: var(--space-section); }
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-medium);
+  margin-bottom: var(--space-medium);
+}
+.section-header h2 { margin: 0; }
 .box { background: var(--color-box-background); padding: var(--space-large); }
 .grid {
   display: grid;
