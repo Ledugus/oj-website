@@ -1,7 +1,7 @@
 import en from './en.json';
 import fr from './fr.json';
 // To add a language: copy en.json, translate it, and add it here.
-const dictionaries = { en, fr };
+const dictionaries = { fr, en };
 
 export type Lang = keyof typeof dictionaries;
 export const defaultLang: Lang = 'fr';

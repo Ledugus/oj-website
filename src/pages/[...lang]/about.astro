@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBlocks } from '../../lib/data';
+import { languagePaths, useTranslations, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const blocks = await Promise.all(
+  (await getBlocks('about', lang)).map(async (b) => ({ ...b.data, Content: (await render(b)).Content })),
+);
+---
+<BaseLayout lang={lang} title={t('nav.about')} path="about/">
+  <h1 class="section">{t('nav.about')}</h1>
+  <div>
+    {blocks.map(({ title, image, Content }, i) => (
+      <section class="section block">
+        <Image class="picture" src={image} alt="" width={800} priority={i === 0} />
+        <div>
+          <h2>{title}</h2>
+          <Content />
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .block { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-large); align-items: center; }
+  .block:nth-child(even) { grid-template-columns: 2fr 1fr; }
+  .block:nth-child(even) .picture { order: 2; }
+  .picture { width: 100%; height: auto; }
+
+  @media (max-width: 45rem) {
+    .block, .block:nth-child(even) { grid-template-columns: 1fr; }
+    .block:nth-child(even) .picture { order: 0; }
+  }
+</style>

@@ -1,19 +1,21 @@
 /* Design choices for the whole site. Change values here first. */
 :root {
-  --color-page-background: #ffffff;
-  --color-box-background: #eeeeee;
+  --color-page-background: #eeeeee;
+  --color-box-background: #dddddd;
   --color-box-strong-background: #222222;
   --color-text: #1a1a1a;
   --color-text-muted: #5c5c5c;
   --color-text-on-strong: #ffffff;
   --color-border: #bbbbbb;
+  --color-overlay: rgb(60 60 60 / 0.75);
 
   --font-body: system-ui, sans-serif;
-  --font-heading: system-ui, sans-serif;
+  --font-heading:  system-ui, sans-serif;
   --font-size-body: 1rem;
   --font-size-section-title: 1.75rem;
   --font-size-hero-title: clamp(2.5rem, 8vw, 5rem);
 
+  --header-height: 5rem;
   --space-small: 0.5rem;
   --space-medium: 1rem;
   --space-large: 2rem;

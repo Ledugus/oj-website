@@ -44,6 +44,15 @@ const news = defineCollection({
     }),
     schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string().optional() }),
 });
+const about = defineCollection({
+    loader: glob({ base: './src/content/about', pattern: '*/*.md', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+    schema: ({ image }) => z.object({ title: z.string(), image: image(), order: z.number() }),
+});
+
+const info = defineCollection({
+    loader: glob({ base: './src/content/info', pattern: '*/*.md', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+    schema: z.object({ title: z.string(), order: z.number(), tickets: z.boolean().default(false) }),
+});
 
 const partners = defineCollection({
     loader: file('./src/content/partners.yaml'),
@@ -57,4 +66,4 @@ const partners = defineCollection({
         }),
 });
 
-export const collections = { artists, bios, news, partners };
+export const collections = { artists, bios, news, partners, about, info };

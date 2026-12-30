@@ -25,3 +25,10 @@ uculture:
   logo: ../assets/partners/uculture.png
   url: https://uclouvain.be/fr/culture/uclouvain-culture
   order: 5
+
+agl:
+  name: Assemblée Générale des Etudiants
+  logo: ../assets/partners/agl.png
+  url: https://www.aglouvain.be/
+  order: 6
+

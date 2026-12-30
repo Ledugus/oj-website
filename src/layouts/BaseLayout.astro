@@ -22,6 +22,7 @@ const t = useTranslations(lang);
   </head>
   <body>
     <Header lang={lang} path={path} />
+    <slot name="full" />
     <main class="container"><slot /></main>
     <Footer lang={lang} />
   </body>

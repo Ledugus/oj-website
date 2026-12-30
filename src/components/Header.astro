@@ -3,42 +3,87 @@ import { site } from '../data/site';
 import { languages, link, useTranslations, type Lang } from '../i18n/utils';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo_oj.svg';
+
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const t = useTranslations(lang);
 
-const menu = [
+// Always visible
+const mainMenu = [
   { label: t('nav.home'), href: link(lang), current: path === '' },
   { label: t('nav.program'), href: link(lang, 'program/'), current: path.startsWith('program/') },
-  { label: t('nav.info'), href: `${link(lang)}#info`, current: false },
+  { label: t('nav.info'), href: link(lang, 'info/'), current: path === 'info/' },
+];
+// Inside the burger menu
+const moreMenu = [
+  { label: t('nav.about'), href: link(lang, 'about/'), current: path === 'about/' },
   { label: t('nav.contact'), href: link(lang, 'contact/'), current: path === 'contact/' },
 ];
 ---
 <header>
   <div class="container bar">
     <a class="brand" href={link(lang)}>
-      <Image src={logo} alt={site.name} class="logo" />
+      <Image src={logo} alt={site.name} class="logo" loading="eager" />
     </a>
     <nav>
-      {menu.map((item) => (
+      {mainMenu.map((item) => (
         <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
       ))}
       {site.ticketUrl && <a class="button" href={site.ticketUrl}>{t('nav.tickets')}</a>}
     </nav>
-    {languages.length > 1 && (
-      <nav>
-        {languages.map((code) => <a href={link(code, path)}>{code.toUpperCase()}</a>)}
-      </nav>
-    )}
+
+    <div class="tools">
+      {languages.length > 1 && (
+        <details class="dropdown" name="header-menu">
+          <summary aria-label={t('nav.language')}>{lang.toUpperCase()} ▾</summary>
+          <ul>
+            {languages.map((code) => (
+              <li><a href={link(code, path)} aria-current={code === lang ? 'true' : undefined}>{code.toUpperCase()}</a></li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <details class="dropdown" name="header-menu">
+        <summary aria-label={t('nav.menu')}>☰</summary>
+        <ul>
+          {moreMenu.map((item) => (
+            <li><a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </details>
+    </div>
   </div>
 </header>
-
+<script>
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll<HTMLDetailsElement>('.dropdown[open]').forEach((menu) => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+  });
+</script>
 <style>
   header { background: var(--color-box-strong-background); color: var(--color-text-on-strong); }
-  .bar, nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-medium); }
+  .bar, nav, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-medium); }
   .bar { justify-content: space-between; padding-block: var(--space-medium); }
   .brand { display: flex; }
   .logo { height: 3rem; width: auto; }
-  nav a:not(.button) { text-decoration: none; }
-  nav a[aria-current] { text-decoration: underline; }
+  a:not(.button) { text-decoration: none; }
+  a[aria-current] { text-decoration: underline; }
+
+  .dropdown { position: relative; }
+  summary { cursor: pointer; list-style: none; padding: var(--space-small); }
+  summary::-webkit-details-marker { display: none; }
+  ul {
+    position: absolute;
+    right: 0;
+    z-index: 10;
+    margin: 0;
+    padding: var(--space-small) 0;
+    min-width: 8rem;
+    list-style: none;
+    background: var(--color-box-strong-background);
+    border: var(--border-width) solid var(--color-border);
+  }
+  li a { display: block; padding: var(--space-small) var(--space-medium); }
 </style>

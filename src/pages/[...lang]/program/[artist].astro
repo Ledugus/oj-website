@@ -32,7 +32,7 @@ const Bio = bio ? (await render(bio)).Content : null;
 
   <div class="columns">
     <aside>
-      <Image src={photo} alt={name} width={800} height={800} />
+    <Image src={photo} alt={name} width={800} height={800} priority />
       <div class="box">
         <h2>{t('artist.shows')}</h2>
         {shows.map((s) => <p><strong>{formatDate(s.date, lang)}</strong><br />{s.time} · {s.stage}</p>)}

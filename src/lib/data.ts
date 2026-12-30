@@ -44,3 +44,10 @@ export async function getNews(lang: Lang, limit = 3) {
     const list = inLang.length ? inLang : all.filter((n) => n.id.startsWith(`${defaultLang}/`));
     return list.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, limit);
 }
+/** Ordered blocks in the asked language, otherwise in the default one. */
+export async function getBlocks<C extends 'about' | 'info'>(collection: C, lang: Lang) {
+    const all = await getCollection(collection);
+    const inLang = all.filter((b) => b.id.startsWith(`${lang}/`));
+    const list = inLang.length ? inLang : all.filter((b) => b.id.startsWith(`${defaultLang}/`));
+    return list.sort((a, b) => a.data.order - b.data.order);
+}

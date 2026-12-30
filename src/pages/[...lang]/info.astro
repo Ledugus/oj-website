@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { getBlocks } from '../../lib/data';
+import { languagePaths, useTranslations, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const cards = await Promise.all(
+  (await getBlocks('info', lang)).map(async (c) => ({ ...c.data, Content: (await render(c)).Content })),
+);
+---
+<BaseLayout lang={lang} title={t('nav.info')} path="info/">
+  <section class="section">
+    <h1>{t('nav.info')}</h1>
+    <div class="grid">
+      {cards.map(({ title, tickets, Content }) => (
+        <article class="box">
+          <h2>{title}</h2>
+          <Content />
+          {tickets && (site.ticketUrl
+            ? <a class="button" href={site.ticketUrl}>{t('tickets.buy')}</a>
+            : <p><strong>{t('tickets.soon')}</strong></p>)}
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
