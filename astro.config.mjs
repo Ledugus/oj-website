@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-    site: 'https://your-domain.be',
+    site: 'https://openjazzfestival.be',
     base: '/',
 });
